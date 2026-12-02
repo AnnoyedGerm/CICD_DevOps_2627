@@ -1,0 +1,21 @@
+name: collect-code and install nodejs
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+jobs:
+  download_code:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout repository code
+        uses: actions/chechout@v7
+      - name: install nodejs 24
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24.0.0"
+      - run:
+          cd acme-todo && npm run test
+        
